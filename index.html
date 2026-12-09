@@ -116,11 +116,11 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
     }
 
     .nav-links a {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--text-secondary);
       font-weight: 500;
       transition: color 0.2s;
@@ -465,6 +465,77 @@
       margin-top: 12px;
     }
 
+    /* Gallery Cards */
+    .gallery-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .gallery-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .gallery-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-subtle);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 20px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+    }
+
+    .gallery-fallback svg {
+      width: 28px;
+      height: 28px;
+      stroke: var(--accent-blue);
+      fill: none;
+      stroke-width: 1.75;
+    }
+
+    .gallery-body {
+      padding: 20px;
+    }
+
+    .gallery-body h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .gallery-body p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
     /* Tags */
     .tag-list {
       display: flex;
@@ -533,7 +604,7 @@
     }
 
     /* Responsive */
-    @media (max-width: 860px) {
+    @media (max-width: 940px) {
       .hero-grid,
       .grid-2,
       .grid-3 {
@@ -577,18 +648,17 @@
         <a href="#experience" data-i18n="nav_experience">Engagement</a>
         <a href="#research" data-i18n="nav_research">Research</a>
         <a href="#certificates" data-i18n="nav_certificates">Certificates</a>
+        <a href="#gallery" data-i18n="nav_gallery">Gallery</a>
         <a href="#capabilities" data-i18n="nav_capabilities">Capabilities</a>
         <a href="#contact" data-i18n="nav_contact">Contact</a>
       </nav>
 
       <div class="nav-controls">
         <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Night / Light Mode">
-          <!-- Sun icon shown in dark mode to switch to light -->
           <svg class="icon-sun" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
-          <!-- Moon icon shown in light mode to switch to dark -->
           <svg class="icon-moon" viewBox="0 0 24 24">
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
           </svg>
@@ -619,7 +689,7 @@
           </p>
           <div class="hero-actions">
             <a href="#research" class="btn-primary" data-i18n="btn_research">Explore Research</a>
-            <a href="#certificates" class="btn-secondary" data-i18n="btn_certificates">Certificates</a>
+            <a href="#gallery" class="btn-secondary" data-i18n="btn_gallery">View Gallery</a>
             <a href="#contact" class="btn-secondary" data-i18n="btn_contact">Contact</a>
           </div>
         </div>
@@ -781,7 +851,7 @@
       </div>
     </section>
 
-    <!-- 05 / CREDENTIALS & RECOGNITION -->
+    <!-- 05 / CREDENTIALS & RECOGNITION (No image placeholders) -->
     <section id="certificates">
       <div class="section-kicker" data-i18n="sec5_kicker">05 / CREDENTIALS &amp; RECOGNITION</div>
       <h2 class="section-title" data-i18n="sec5_title">Certificates &amp; Achievements</h2>
@@ -840,9 +910,65 @@
       </div>
     </section>
 
-    <!-- 06 / CAPABILITIES -->
+    <!-- 06 / VISUAL ARCHIVE & GALLERY -->
+    <section id="gallery">
+      <div class="section-kicker" data-i18n="sec_gal_kicker">06 / GALLERY &amp; MOMENTS</div>
+      <h2 class="section-title" data-i18n="sec_gal_title">Academic &amp; Civic Gallery</h2>
+      <p class="section-subtitle" data-i18n="sec_gal_sub">
+        Selected visual documentation from university life, parliamentary observation, conferences, and civic volunteering.
+      </p>
+
+      <div class="grid-3">
+        <article class="gallery-card">
+          <div class="gallery-media">
+            <img src="images/gallery-1.jpg" alt="Tashkent State University of Law" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="gallery-fallback">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              <span>images/gallery-1.jpg</span>
+            </div>
+          </div>
+          <div class="gallery-body">
+            <span class="card-badge" data-i18n="gal1_badge">UNIVERSITY &bull; TSUL</span>
+            <h3 data-i18n="gal1_title">Academic Life at TSUL</h3>
+            <p data-i18n="gal1_desc">Faculty of Interdisciplinary Studies in Law — Public Administration studies and seminars.</p>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <div class="gallery-media">
+            <img src="images/gallery-2.jpg" alt="Oliy Majlis Parliamentary Observation" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="gallery-fallback">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              <span>images/gallery-2.jpg</span>
+            </div>
+          </div>
+          <div class="gallery-body">
+            <span class="card-badge" data-i18n="gal2_badge">LEGISLATIVE &bull; 2026</span>
+            <h3 data-i18n="gal2_title">Oliy Majlis Session Observation</h3>
+            <p data-i18n="gal2_desc">Observing legislative discussions and parliamentary governance procedures.</p>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <div class="gallery-media">
+            <img src="images/gallery-3.jpg" alt="International Conference & Volunteering" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="gallery-fallback">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              <span>images/gallery-3.jpg</span>
+            </div>
+          </div>
+          <div class="gallery-body">
+            <span class="card-badge" data-i18n="gal3_badge">CONFERENCE &amp; VOLUNTEERING</span>
+            <h3 data-i18n="gal3_title">International Conference &amp; Chuseok 2026</h3>
+            <p data-i18n="gal3_desc">Participation in international academic forums and cultural festival volunteering.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 07 / CAPABILITIES -->
     <section id="capabilities">
-      <div class="section-kicker" data-i18n="sec6_kicker">06 / CAPABILITIES</div>
+      <div class="section-kicker" data-i18n="sec6_kicker">07 / CAPABILITIES</div>
       <h2 class="section-title" data-i18n="sec6_title">Skills &amp; Languages</h2>
       <p class="section-subtitle" data-i18n="sec6_sub">
         Technical tools, analytical competencies, and multilingual communication.
@@ -872,9 +998,9 @@
       </div>
     </section>
 
-    <!-- 07 / CONTACT -->
+    <!-- 08 / CONTACT -->
     <section id="contact">
-      <div class="section-kicker" data-i18n="sec7_kicker">07 / CONTACT</div>
+      <div class="section-kicker" data-i18n="sec7_kicker">08 / CONTACT</div>
       <h2 class="section-title" data-i18n="sec7_title">Get in Touch</h2>
       <p class="section-subtitle" data-i18n="sec7_sub">
         Available for academic collaboration, research inquiries, and public policy discussions.
@@ -924,13 +1050,14 @@
         nav_experience: "Engagement",
         nav_research: "Research",
         nav_certificates: "Certificates",
+        nav_gallery: "Gallery",
         nav_capabilities: "Capabilities",
         nav_contact: "Contact",
         hero_badge: "Public Administration • TSUL (TDYU)",
         hero_subtitle: "Public Administration — State and Society Management",
         hero_desc: "Focusing on public administration, public policy, governance reform, institutional development, and digital transformation in the public sector at Tashkent State University of Law.",
         btn_research: "Explore Research",
-        btn_certificates: "Certificates",
+        btn_gallery: "View Gallery",
         btn_contact: "Contact",
         card_affiliation: "Tashkent State University of Law • Public Administration",
         meta_city: "Tashkent,",
@@ -1007,7 +1134,19 @@
         cert6_badge: "Academic Olympiad",
         cert6_title: "Geography Olympiad — District Stage, 2nd Place",
         cert6_desc: "Awarded second place at the district stage of the Geography Olympiad.",
-        sec6_kicker: "06 / CAPABILITIES",
+        sec_gal_kicker: "06 / GALLERY & MOMENTS",
+        sec_gal_title: "Academic & Civic Gallery",
+        sec_gal_sub: "Selected visual documentation from university life, parliamentary observation, conferences, and civic volunteering.",
+        gal1_badge: "UNIVERSITY • TSUL",
+        gal1_title: "Academic Life at TSUL",
+        gal1_desc: "Faculty of Interdisciplinary Studies in Law — Public Administration studies and seminars.",
+        gal2_badge: "LEGISLATIVE • 2026",
+        gal2_title: "Oliy Majlis Session Observation",
+        gal2_desc: "Observing legislative discussions and parliamentary governance procedures.",
+        gal3_badge: "CONFERENCE & VOLUNTEERING",
+        gal3_title: "International Conference & Chuseok 2026",
+        gal3_desc: "Participation in international academic forums and cultural festival volunteering.",
+        sec6_kicker: "07 / CAPABILITIES",
         sec6_title: "Skills & Languages",
         sec6_sub: "Technical tools, analytical competencies, and multilingual communication.",
         skills_tech_title: "Technical & Analytical Skills",
@@ -1016,7 +1155,7 @@
         lang_uz: "Uzbek — Native",
         lang_tg: "Tajik — Advanced",
         lang_en: "English — Upper-Intermediate (CEFR B2)",
-        sec7_kicker: "07 / CONTACT",
+        sec7_kicker: "08 / CONTACT",
         sec7_title: "Get in Touch",
         sec7_sub: "Available for academic collaboration, research inquiries, and public policy discussions.",
         footer_rights: "All rights reserved."
@@ -1027,13 +1166,14 @@
         nav_experience: "Faoliyat",
         nav_research: "Tadqiqot",
         nav_certificates: "Sertifikatlar",
+        nav_gallery: "Galereya",
         nav_capabilities: "Ko'nikmalar",
         nav_contact: "Aloqa",
         hero_badge: "Davlat boshqaruvi • TDYU (TSUL)",
         hero_subtitle: "Davlat boshqaruvi — Davlat va jamiyat boshqaruvi",
         hero_desc: "Toshkent davlat yuridik universitetida davlat boshqaruvi, davlat siyosati, boshqaruv islohotlari, institutsional rivojlanish va davlat sektorida raqamli transformatsiya yo'nalishlarida tahsil olmoqda.",
         btn_research: "Tadqiqotlar",
-        btn_certificates: "Sertifikatlar",
+        btn_gallery: "Galereya",
         btn_contact: "Bog'lanish",
         card_affiliation: "Toshkent davlat yuridik universiteti • Davlat boshqaruvi",
         meta_city: "Toshkent,",
@@ -1110,7 +1250,19 @@
         cert6_badge: "Fan olimpiadasi",
         cert6_title: "Geografiya olimpiadasi — Tuman bosqichi, 2-o'rin",
         cert6_desc: "Geografiya fan olimpiadasining tuman bosqichida faxrli 2-o'rin sohibi.",
-        sec6_kicker: "06 / IMKONIYATLAR",
+        sec_gal_kicker: "06 / GALEREYA VA LAVHALAR",
+        sec_gal_title: "Akademik va ijtimoiy galereya",
+        sec_gal_sub: "Universitet hayoti, parlament kuzatuvi, xalqaro konferensiyalar va volontyorlik faoliyatidan foto lavhalar.",
+        gal1_badge: "UNIVERSITET • TDYU",
+        gal1_title: "TDYUdagi akademik hayot",
+        gal1_desc: "Fanlararo huquqiy tadqiqotlar fakulteti — Davlat boshqaruvi yo'nalishi mashg'ulotlari.",
+        gal2_badge: "PARLAMENT • 2026",
+        gal2_title: "Oliy Majlis majlislarida kuzatuv",
+        gal2_desc: "Qonunchilik muhokamalari va parlament boshqaruvi jarayonlarini o'rganish.",
+        gal3_badge: "KONFERENSIYA VA VOLONTYORLIK",
+        gal3_title: "Xalqaro konferensiya va Chuseok 2026",
+        gal3_desc: "Xalqaro ilmiy forumlar va madaniy festival tashkiliy ishlaridagi ishtirok.",
+        sec6_kicker: "07 / IMKONIYATLAR",
         sec6_title: "Ko'nikmalar va tillar",
         sec6_sub: "Texnik vositalar, tahliliy ko'nikmalar va ko'p tilli muloqot.",
         skills_tech_title: "Texnik va tahliliy ko'nikmalar",
@@ -1119,7 +1271,7 @@
         lang_uz: "O'zbek tili — Ona tili",
         lang_tg: "Tojik tili — Yuqori daraja (Advanced)",
         lang_en: "Ingliz tili — CEFR B2 (Upper-Intermediate)",
-        sec7_kicker: "07 / ALOQA",
+        sec7_kicker: "08 / ALOQA",
         sec7_title: "Bog'lanish",
         sec7_sub: "Akademik hamkorlik, ilmiy tadqiqotlar va davlat siyosati muhokamalari uchun ochiqman.",
         footer_rights: "Barcha huquqlar himoyalangan."
@@ -1130,13 +1282,14 @@
         nav_experience: "Деятельность",
         nav_research: "Исследования",
         nav_certificates: "Сертификаты",
+        nav_gallery: "Галерея",
         nav_capabilities: "Навыки",
         nav_contact: "Контакты",
         hero_badge: "Государственное управление • ТГЮУ (TSUL)",
         hero_subtitle: "Государственное управление — Управление государством и обществом",
         hero_desc: "Специализация в области государственного управления, публичной политики, реформ управления, институционального развития и цифровой трансформации в государственном секторе в Ташкентском государственном юридическом университете.",
         btn_research: "Исследования",
-        btn_certificates: "Сертификаты",
+        btn_gallery: "Галерея",
         btn_contact: "Связаться",
         card_affiliation: "Ташкентский государственный юридический университет • Госуправление",
         meta_city: "Ташкент,",
@@ -1213,7 +1366,19 @@
         cert6_badge: "Предметная олимпиада",
         cert6_title: "Олимпиада по географии — Районный этап, 2-е место",
         cert6_desc: "Второе место на районном этапе предметной олимпиады по географии.",
-        sec6_kicker: "06 / КОМПЕТЕНЦИИ",
+        sec_gal_kicker: "06 / ГАЛЕРЕЯ И МОМЕНТЫ",
+        sec_gal_title: "Академическая и общественная галерея",
+        sec_gal_sub: "Фотоматериалы из университетской жизни, парламентского наблюдения, конференций и волонтерской деятельности.",
+        gal1_badge: "УНИВЕРСИТЕТ • ТГЮУ",
+        gal1_title: "Академическая жизнь в ТГЮУ",
+        gal1_desc: "Факультет междисциплинарных правовых исследований — обучение и семинары по госуправлению.",
+        gal2_badge: "ПАРЛАМЕНТ • 2026",
+        gal2_title: "Наблюдение в Олий Мажлисе",
+        gal2_desc: "Изучение законодательных обсуждений и парламентских процедур на практике.",
+        gal3_badge: "КОНФЕРЕНЦИЯ И ВОЛОНТЕРСТВО",
+        gal3_title: "Международная конференция и Чхусок 2026",
+        gal3_desc: "Участие в международных научных форумах и волонтерстве на культурном фестивале.",
+        sec6_kicker: "07 / КОМПЕТЕНЦИИ",
         sec6_title: "Навыки и языки",
         sec6_sub: "Технические инструменты, аналитические компетенции и владение языками.",
         skills_tech_title: "Технические и аналитические навыки",
@@ -1222,7 +1387,7 @@
         lang_uz: "Узбекский — Родной",
         lang_tg: "Таджикский — Продвинутый (Advanced)",
         lang_en: "Английский — Выше среднего (CEFR B2)",
-        sec7_kicker: "07 / КОНТАКТЫ",
+        sec7_kicker: "08 / КОНТАКТЫ",
         sec7_title: "Связаться со мной",
         sec7_sub: "Открыт для академического сотрудничества, исследовательских проектов и дискуссий по государственной политике.",
         footer_rights: "Все права защищены."
